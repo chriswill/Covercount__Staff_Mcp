@@ -37,6 +37,13 @@ assistant prefers eligible email. Email requires separate consent and works
 without SMS setup or opt-in. An explicit request to text will not silently become
 email. Email uses the configured sender; CoverCount does not provide a reply inbox.
 
+**Private event blocks (December 10, 2026):** version `1.2.14` updates
+`covercount-manage-reservations` to 0.5.0. It describes the `privateEventBlock`
+field on availability slots, the `blockedByPrivateEvent` flag on table options,
+and the private event sentence an `inventory_unavailable` result can include.
+The fields appear once the staff MCP server release that blocks tables for
+private events is deployed. No tool, permission or listing changes.
+
 **Date-range guidance (November 3, 2026):** version `1.2.11` updates
 `covercount-manage-reservations` 0.4.1, `covercount-reservation-briefing` 0.2.1 and
 `covercount-event-operations` 0.2.3. When a read rejects a date range or fails, they
