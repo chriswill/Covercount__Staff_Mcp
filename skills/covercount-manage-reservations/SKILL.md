@@ -2,7 +2,7 @@
 name: covercount-manage-reservations
 description: Find CoverCount reservations, celebration and guest tags, and table assignments; check availability; or create, cancel, reschedule, resize, or move a booking at the user's request. Use for individual bookings; aggregate briefings and event tickets are separate.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Manage CoverCount reservations
@@ -18,6 +18,18 @@ questions stay read-only. The server enforces permissions and booking rules.
   Follow `nextCursor` as needed with identical filters. A name is a literal
   substring, not a unique identity. Resolve multiple matches using date, time,
   experience and party size before making a change.
+- When a guest's booking is not found on the expected service date, search by
+  creation time instead: `search_reservations` with venue-local `createdFromDate`
+  and `createdToDate` (both inclusive, 1-31 days) and the guest's name in `guest`.
+  Omit `fromDate`/`toDate` so the service date is unrestricted. Results then
+  come in creation order. Each reservation shows `createdLocal` (venue-local
+  creation time), `bookingSource` and `cancelledAt` (null unless cancelled);
+  `createdAt` is the same moment in UTC. A booking found this way can be
+  cancelled, so check `status` and `cancelledAt` before saying the guest had no
+  active booking. If none is found, say none was recorded in that created-date
+  range; that does not establish that no booking attempt was made. Use
+  `summarize_booking_activity` (covered by the briefing skill) for counts.
+  `get_reservation` returns the same creation fields.
 - Keep the user's requested dates. If a read rejects the range or fails, split a
   long range into valid ranges of at most 31 days or report the error; do not
   widen or shift the dates to work around it.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "covercount",
-  "version": "1.2.14",
+  "version": "1.2.15",
   "description": "Reservation and event operations for restaurant and venue staff.",
   "author": {
     "name": "CloudScope",
@@ -86,7 +86,7 @@
       },
       "publication": {
         "countries": ["US"],
-        "release_notes": "The reservation management skill describes the private event fields on availability slots and table options, and the private event sentence an unavailable-inventory result can include. Includes the 1.2.11 date-range guidance and the 1.2.10 review-scenario and 1.2.9 OAuth changes. No tool, permission or listing changes."
+        "release_notes": "A new read-only tool, summarize_booking_activity, counts reservations by when they were created, with walk-ins reported separately, and reservation reads now show when and how a booking was created. search_reservations accepts a created-date range. The reservation briefing and management skills describe them. Includes the 1.2.14 private event fields and the 1.2.11 date-range guidance. No permission or listing changes."
       }
     }
   }

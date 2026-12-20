@@ -37,6 +37,15 @@ assistant prefers eligible email. Email requires separate consent and works
 without SMS setup or opt-in. An explicit request to text will not silently become
 email. Email uses the configured sender; CoverCount does not provide a reply inbox.
 
+**Booking activity (December 19, 2026):** version `1.2.15` adds the read-only
+`summarize_booking_activity` tool, which counts reservations by when they were
+created, reports walk-ins separately and includes bookings since cancelled. It
+also adds `createdAt`, `createdLocal`, `bookingSource` and `cancelledAt` to
+reservation reads and the `createdFromDate`/`createdToDate` filter to
+`search_reservations`. `covercount-reservation-briefing` is now 0.3.0 and
+`covercount-manage-reservations` 0.6.0. The tool and fields appear once the staff
+MCP server release that adds them is deployed. No permission or listing changes.
+
 **Private event blocks (December 10, 2026):** version `1.2.14` updates
 `covercount-manage-reservations` to 0.5.0. It describes the `privateEventBlock`
 field on availability slots, the `blockedByPrivateEvent` flag on table options,
