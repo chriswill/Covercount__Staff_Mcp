@@ -27,8 +27,10 @@ questions stay read-only. The server enforces permissions and booking rules.
   `createdAt` is the same moment in UTC. A booking found this way can be
   cancelled, so check `status` and `cancelledAt` before saying the guest had no
   active booking. If none is found, say none was recorded in that created-date
-  range; that does not establish that no booking attempt was made. Use
-  `summarize_booking_activity` (covered by the briefing skill) for counts.
+  range; that does not establish that no booking attempt was made. Results of a
+  created-date search include walk-ins and cancelled bookings, so take counts
+  from `summarize_booking_activity` (covered by the briefing skill), not from
+  counting pages.
   `get_reservation` returns the same creation fields.
 - Keep the user's requested dates. If a read rejects the range or fails, split a
   long range into valid ranges of at most 31 days or report the error; do not

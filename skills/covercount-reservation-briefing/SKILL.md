@@ -118,14 +118,16 @@ exclusive. Keep the user's requested period; do not widen or shift it.
 - Report `bookings` and `walkIns` as separate numbers. Walk-ins are not part of
   `bookings`; give the walk-in count only when the user asks for it or when
   naming it prevents confusion. A question about walk-ins is answered from `walkIns`.
+  Walk-ins include parties seated from the waitlist as well as floor walk-ins.
 - `bookings` includes reservations that were created in the period and have
   since been cancelled. Give `currentlyCancelled` beside the count so the user
   can see how many of them are no longer active. Status is the current status,
   not the status at creation.
 - Use `bySource` to compare booking channels and `daily` for a day-by-day table.
-  `daily` includes days with no bookings. A source or a day that shows zero means
-  no bookings were recorded for it in that period. Report that as zero recorded
-  bookings; do not infer a fault, an outage or a missing source from a zero.
+  `daily` includes days with no bookings; `bySource` lists only sources that have
+  bookings. A day with zero, or a source that does not appear, means no bookings
+  were recorded for it in that period. Report that as zero recorded bookings; do
+  not infer a fault, an outage or a missing source from it.
 - `firstCreatedAt` and `lastCreatedAt` (with the venue-local `firstCreatedLocal`
   and `lastCreatedLocal`) are the earliest and latest creation times of `bookings`
   in the period, and are null when there are none. They show when bookings last

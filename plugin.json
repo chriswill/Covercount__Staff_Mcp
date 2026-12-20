@@ -86,7 +86,7 @@
       },
       "publication": {
         "countries": ["US"],
-        "release_notes": "A new read-only tool, summarize_booking_activity, counts reservations by when they were created, with walk-ins reported separately, and reservation reads now show when and how a booking was created. search_reservations accepts a created-date range. The reservation briefing and management skills describe them. Includes the 1.2.14 private event fields and the 1.2.11 date-range guidance. No permission or listing changes."
+        "release_notes": "A new read-only tool, summarize_booking_activity, counts reservations by when they were created, with walk-ins reported separately, and reservation reads now show when and how a booking was created. search_reservations accepts a created-date range. The reservation briefing and management skills describe them. Includes the 1.2.14 private event fields and the 1.2.11 date-range guidance. The listing gains this one new read-only tool; there are no permission changes."
       }
     }
   }
