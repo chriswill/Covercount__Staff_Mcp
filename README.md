@@ -37,6 +37,15 @@ assistant prefers eligible email. Email requires separate consent and works
 without SMS setup or opt-in. An explicit request to text will not silently become
 email. Email uses the configured sender; CoverCount does not provide a reply inbox.
 
+**Portable server list moved (December 20, 2026):** version `1.2.16` moves the
+OpenAI portable server list from the repository root to
+`openai/mcp-servers.json`. The Anthropic directory scan treats a root `mcp.json`
+as Claude Code settings and has rejected every release since `1.2.11` for it. The
+release builder still writes the file as root `mcp.json` in each archive, so the
+OpenAI package contents are unchanged, and notes below that mention `mcp.json`
+describe that archive file. The Claude plugin uses `.mcp.json`, which is
+unchanged. No skill, tool, permission or listing changes.
+
 **Booking activity (December 19, 2026):** version `1.2.15` adds the read-only
 `summarize_booking_activity` tool, which counts reservations by when they were
 created, reports walk-ins separately and includes bookings since cancelled. It
