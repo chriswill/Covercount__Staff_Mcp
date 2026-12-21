@@ -1,7 +1,7 @@
 {
   "name": "covercount",
   "displayName": "CoverCount Staff",
-  "version": "1.2.20",
+  "version": "1.2.21",
   "description": "Reservation and event operations for restaurant and venue staff.",
   "author": {
     "name": "CloudScope",
@@ -14,5 +14,6 @@
   "supportUrl": "https://support.cloudscope.io/",
   "privacyPolicyUrl": "https://www.covercount.io/privacy",
   "termsOfServiceUrl": "https://www.covercount.io/terms-of-service",
-  "keywords": ["reservations", "events", "hospitality", "venue-operations"]
+  "keywords": ["reservations", "events", "hospitality", "venue-operations"],
+  "mcpServers": "./.mcp.json"
 }
