@@ -37,6 +37,14 @@ assistant prefers eligible email. Email requires separate consent and works
 without SMS setup or opt-in. An explicit request to text will not silently become
 email. Email uses the configured sender; CoverCount does not provide a reply inbox.
 
+**Portable server list removed from the repository (December 20, 2026):** version
+`1.2.17` deletes `openai/mcp-servers.json`. The Anthropic directory scan refused
+`1.2.16` for that file as well: it accepts another tool's server list only when
+no server declares OAuth, and this one must. The release builder now generates
+root `mcp.json` in each archive, byte-identical to the previous file, so the
+OpenAI package contents are unchanged. The Claude plugin uses `.mcp.json`, which
+is unchanged. No skill, tool, permission or listing changes.
+
 **Portable server list moved (December 20, 2026):** version `1.2.16` moves the
 OpenAI portable server list from the repository root to
 `openai/mcp-servers.json`. The Anthropic directory scan treats a root `mcp.json`
