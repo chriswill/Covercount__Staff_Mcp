@@ -37,6 +37,15 @@ assistant prefers eligible email. Email requires separate consent and works
 without SMS setup or opt-in. An explicit request to text will not silently become
 email. Email uses the configured sender; CoverCount does not provide a reply inbox.
 
+**Images removed from the repository (December 20, 2026):** version `1.2.19`
+deletes the listing emblem, the last image file here, and drops the Claude
+manifest field that pointed to it. The Anthropic directory refuses any update
+that changes text while the plugin contains an image, and the manifest field did
+not supply the directory's listing artwork. The release builder adds the emblem
+to the OpenAI and combined archives from outside this repository, so those
+packages still carry it at the path their manifests name. No skill, tool,
+permission or listing changes.
+
 **Refund recovery tools renamed (December 20, 2026):** version `1.2.18` follows the
 staff MCP server's rename of `prepare_refund` to `prepare_refund_recovery` and
 `commit_refund` to `commit_refund_recovery`. OpenAI's tool review found the old
@@ -215,7 +224,7 @@ Licensed under the Apache License, Version 2.0. See [LICENSE.txt](LICENSE.txt).
 
 The license covers the plugin manifests, skills and documentation in this
 repository. It does not grant rights to the CoverCount name, logos or other
-brand assets, including the files in `assets/` (Apache License, Section 6).
+brand assets, including the emblem in release archives (Apache License, Section 6).
 
 [CoverCount](https://www.covercount.io/) ·
 [Support](https://support.cloudscope.io/) ·
