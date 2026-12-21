@@ -37,13 +37,25 @@ assistant prefers eligible email. Email requires separate consent and works
 without SMS setup or opt-in. An explicit request to text will not silently become
 email. Email uses the configured sender; CoverCount does not provide a reply inbox.
 
+**Refund recovery tools renamed (December 20, 2026):** version `1.2.18` follows the
+staff MCP server's rename of `prepare_refund` to `prepare_refund_recovery` and
+`commit_refund` to `commit_refund_recovery`. OpenAI's tool review found the old
+names inconsistent with the tools' behavior: they recover the refund already
+selected when a booking was cancelled and never issue a new one.
+`covercount-refund-recovery` is now 0.1.3. Behavior, arguments and the
+`refunds:write` permission are unchanged. The new names work once the staff MCP
+server release that renames them is deployed; an older installed skill calls
+names that server no longer has. The OpenAI archive's generated `mcp.json` now
+also declares the OAuth authorization and token endpoints, the MCP resource and
+default scopes, which the OpenAI portal requires, and the release builder no
+longer has an `--openai-target` option or a legacy-listing archive.
+
 **Portable server list removed from the repository (December 20, 2026):** version
 `1.2.17` deletes `openai/mcp-servers.json`. The Anthropic directory scan refused
 `1.2.16` for that file as well: it accepts another tool's server list only when
 no server declares OAuth, and this one must. The release builder now generates
-root `mcp.json` in each archive, byte-identical to the previous file, so the
-OpenAI package contents are unchanged. The Claude plugin uses `.mcp.json`, which
-is unchanged. No skill, tool, permission or listing changes.
+root `mcp.json` in each archive. The Claude plugin uses `.mcp.json`, which is
+unchanged. No skill, tool, permission or listing changes.
 
 **Portable server list moved (December 20, 2026):** version `1.2.16` moves the
 OpenAI portable server list from the repository root to
